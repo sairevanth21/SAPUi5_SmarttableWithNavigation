@@ -1,0 +1,32 @@
+<mvc:View 
+    displayBlock="true"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m"
+    xmlns:f="sap.ui.layout.form"
+    xmlns:core="sap.ui.core">
+    <Page   showNavButton="true" navButtonPress=".onNavBack" title="Update">
+        <content>
+          
+              <f:SimpleForm id="_IDGenSimpleForm" >
+                <Label  text="Product ID"></Label>
+               <Input id="idInputID" value="{ID}"  editable="false"/>
+                 <Label  text="Description"></Label>
+                <Label  text="Name"></Label>
+                <Input id="idInputName" value="{Name}" />
+                <Label  text="Price"></Label>
+                <Input id="idInputPrice" value="{Price}" />
+                 <Label  text="Description"></Label>
+                 <Input id="idInputDesc" value="{Description}" />
+                 <Label />
+                 <Button width="10%" text="Update"  type="Success" press="update">
+                 </Button>
+                 
+
+                
+              </f:SimpleForm>
+                       </content>
+
+      </Page>
+
+  
+</mvc:View>

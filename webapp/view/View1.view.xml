@@ -1,0 +1,102 @@
+<mvc:View
+    controllerName="smartcontrolss.controller.View1"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m"
+    xmlns:smartFilterBar="sap.ui.comp.smartfilterbar"
+    xmlns:smartTable="sap.ui.comp.smarttable"
+    xmlns:core="sap.ui.core">
+
+    <VBox id="_IDGenVBox" class="sapUiSmallMargin">
+        <smartFilterBar:SmartFilterBar
+            id="smartFilterBar"
+            entitySet="Products"
+            persistencyKey="SmartFilter_Product"
+            useToolbar="true"
+            enableBasicSearch="true"
+            liveMode="false"
+             />
+          <smartTable:SmartTable
+            id="smartTable"
+            entitySet="Products"
+            smartFilterId="smartFilterBar"
+            tableType="ResponsiveTable"
+            useVariantManagement="true"
+            useTablePersonalisation="true"
+            header="Products"
+            beforeRebindTable=".onBeforeRebindTable"
+            enableAutoBinding="true"
+            editable="false"
+            showRowCount="false"
+            persistencyKey="SmartTable_Product"
+            initiallyVisibleFields="ID,Name,Description,Price">
+          <Table id="_IDGenTable">
+
+                <columns>
+
+                    <!-- Category -->
+                    <Column id="_IDGenColumn">
+                        <header>
+                            <Text id="_IDGenText" text="Category"/>
+                        </header>
+                        <customData>
+                            <core:CustomData
+                                key="p13nData"
+                                value='{"columnKey":"CategoryName","leadingProperty":"Category/Name"}'/>
+                        </customData>
+                    </Column>
+
+                    <!-- Supplier -->
+                    <Column id="_IDGenColumn1">
+                        <header>
+                            <Text id="_IDGenText1" text="Supplier"/>
+                        </header>
+                        <customData>
+                            <core:CustomData
+                                key="p13nData"
+                                value='{"columnKey":"SupplieName","leadingProperty":"Supplier/Name"}'/>
+                        </customData>
+                    </Column>
+
+                    <!-- Supplier City -->
+                    <Column id="_IDGenColumn2">
+                        <header>
+                            <Text id="_IDGenText2" text="Supplier ID"/>
+                        </header>
+                        <customData>
+                            <core:CustomData
+                                key="p13nData"
+                                value='{"columnKey":"SupplierID","leadingProperty":"Supplier/ID"}'/>
+                        </customData>
+                    </Column>
+                     <Column id="_IDGenColumn3">
+                        <header>
+                            <Text id="_IDGenText3" text="Supplier Concurrency"/>
+                        </header>
+                        <customData>
+                            <core:CustomData
+                                key="p13nData"
+                                value='{"columnKey":"Supplierconcurrency","leadingProperty":"Supplier/Concurrency"}'/>
+                        </customData>
+                    </Column>
+
+                </columns>
+
+                <items>
+                    <ColumnListItem id="_IDGenColumnListItem1" press=".onPress" type="Active">
+                        <cells>
+                            <Text id="_IDGenText4" text="{Category/Name}"/>
+                            <Text id="_IDGenText5" text="{Supplier/Name}"/>
+                             <Text id="_IDGenText6" text="{Supplier/ID}"/>
+                           <Text id="_IDGenText7" text="{Supplier/Concurrency}"/>
+                           
+                        </cells>
+                    </ColumnListItem>
+                </items>
+
+            </Table>
+
+        </smartTable:SmartTable>
+
+    </VBox>
+
+</mvc:View>
